@@ -7,8 +7,8 @@ Update the summary table after each session.
 ## Summary
 | # | Category | Weight | Done | Total | Category % | Contribution |
 |---|----------|--------|------|-------|------------|--------------|
-| A | Setup and compliance | 8 | 6 | 12 | 50% | 4.0 |
-| B | Spikes and decisions | 6 | 5 | 8 | 63% | 3.8 |
+| A | Setup and compliance | 8 | 8 | 12 | 67% | 5.3 |
+| B | Spikes and decisions | 6 | 6 | 8 | 75% | 4.5 |
 | C | Foundations | 8 | 1 | 10 | 10% | 0.8 |
 | D | Integrations | 10 | 0 | 12 | 0% | 0.0 |
 | E | Crew and pipeline | 16 | 0 | 14 | 0% | 0.0 |
@@ -18,7 +18,7 @@ Update the summary table after each session.
 | I | Overnight runs | 10 | 0 | 8 | 0% | 0.0 |
 | J | Next level | 8 | 0 | 12 | 0% | 0.0 |
 | K | Submission | 8 | 0 | 12 | 0% | 0.0 |
-|   | **Overall** | **100** | | | | **8.6%** |
+|   | **Overall** | **100** | | | | **10.6%** |
 
 Milestones: 25% = foundations + integrations · 50% = first real green PR · 70% = night 1 done ·
 85% = report + next level · 100% = submitted.
@@ -29,8 +29,8 @@ Milestones: 25% = foundations + integrations · 50% = first real green PR · 70%
 - [x] A3 Node >= 22.18, Tirion installed, Omega CLI installed
 - [x] A4 Public repo created during hackathon, MIT license, this kit committed
 - [x] A5 TypeScript, eslint, vitest + lcov configured
-- [ ] A6 CI workflow green on main
-- [ ] A7 SonarQube Cloud project (gatekeeper) with Automatic Analysis off, gate green on main
+- [x] A6 CI workflow green on main
+- [x] A7 SonarQube Cloud project (gatekeeper) with Automatic Analysis off, gate green on main
 - [x] A8 Target repo chosen (own, real, has tests), baseline tests green
 - [ ] A9 Target repo Sonar project + workflow, issues visible via API
 - [ ] A10 Fine-grained GitHub token for target, Sonar token, model keys in `.env`
@@ -39,7 +39,7 @@ Milestones: 25% = foundations + integrations · 50% = first real green PR · 70%
 
 ## B. Spikes and decisions (6)
 - [ ] B1 Tirion headless: flags, exit codes, timeout unit verified
-- [ ] B2 Tirion result-json fixtures saved; usage/cost fields known
+- [x] B2 Tirion result-json fixtures saved; usage/cost fields known
 - [x] B3 Tirion permission config allows edits + tests under fail-on-ask
 - [x] B4 Omega crew minimal example running
 - [x] B5 Omega durable run kill + resume behaviour recorded
@@ -165,3 +165,4 @@ Milestones: 25% = foundations + integrations · 50% = first real green PR · 70%
 |---------------|------|-----------|-------|
 | | | 0% | Kit created |
 | 2026-12-20 17:50 | Node 22.24, Tirion 0.5.0.983, Omega CLI 1.8.3; Omega starred; public repo + scaffold (TS 6.0, vitest 5, eslint 10, mask module); VibeGuard chosen as target (97 tests green, Sonar workflow PR #2); spikes: ADR-001..004 | 8.6% | Blocked on: Sonar org (OSS plan) + SONAR_TOKEN secrets, model keys for live Tirion/budget spikes, hackathon registration |
+| 2026-12-20 18:45 | Sonar live: gatekeeper main gate OK (A6, A7); VibeGuard draft PR #3 analysed, gate OK; org is on the FREE plan, branch analysis blocked, draft-pr confirmed (ADR-003). Omega spend budget verified pre-call (ADR-002). Tirion result-json cost fields recorded from a real provider run (B2, ADR-001) | 10.6% | Open: Tirion successful fix run blocked by `ANTHROPIC_BASE_URL=localhost:20128` in the PowerShell profile; timeout exit (B1); model-driven Omega tool call (B6); merge VibeGuard PR #2 (A9) |
