@@ -7,9 +7,9 @@ Update the summary table after each session.
 ## Summary
 | # | Category | Weight | Done | Total | Category % | Contribution |
 |---|----------|--------|------|-------|------------|--------------|
-| A | Setup and compliance | 8 | 0 | 12 | 0% | 0.0 |
-| B | Spikes and decisions | 6 | 0 | 8 | 0% | 0.0 |
-| C | Foundations | 8 | 0 | 10 | 0% | 0.0 |
+| A | Setup and compliance | 8 | 6 | 12 | 50% | 4.0 |
+| B | Spikes and decisions | 6 | 5 | 8 | 63% | 3.8 |
+| C | Foundations | 8 | 1 | 10 | 10% | 0.8 |
 | D | Integrations | 10 | 0 | 12 | 0% | 0.0 |
 | E | Crew and pipeline | 16 | 0 | 14 | 0% | 0.0 |
 | F | Durability and resume | 12 | 0 | 10 | 0% | 0.0 |
@@ -18,38 +18,38 @@ Update the summary table after each session.
 | I | Overnight runs | 10 | 0 | 8 | 0% | 0.0 |
 | J | Next level | 8 | 0 | 12 | 0% | 0.0 |
 | K | Submission | 8 | 0 | 12 | 0% | 0.0 |
-|   | **Overall** | **100** | | | | **0%** |
+|   | **Overall** | **100** | | | | **8.6%** |
 
 Milestones: 25% = foundations + integrations · 50% = first real green PR · 70% = night 1 done ·
 85% = report + next level · 100% = submitted.
 
 ## A. Setup and compliance (8)
 - [ ] A1 Registered on WeMakeDevs (all team members)
-- [ ] A2 Starred github.com/future-agi/omega
-- [ ] A3 Node >= 22.18, Tirion installed, Omega CLI installed
-- [ ] A4 Public repo created during hackathon, MIT license, this kit committed
-- [ ] A5 TypeScript, eslint, vitest + lcov configured
+- [x] A2 Starred github.com/future-agi/omega
+- [x] A3 Node >= 22.18, Tirion installed, Omega CLI installed
+- [x] A4 Public repo created during hackathon, MIT license, this kit committed
+- [x] A5 TypeScript, eslint, vitest + lcov configured
 - [ ] A6 CI workflow green on main
 - [ ] A7 SonarQube Cloud project (gatekeeper) with Automatic Analysis off, gate green on main
-- [ ] A8 Target repo chosen (own, real, has tests), baseline tests green
+- [x] A8 Target repo chosen (own, real, has tests), baseline tests green
 - [ ] A9 Target repo Sonar project + workflow, issues visible via API
 - [ ] A10 Fine-grained GitHub token for target, Sonar token, model keys in `.env`
 - [ ] A11 Tirion configured with SonarQube MCP for this repo (builder role)
-- [ ] A12 README "AI tools used" section honest and current
+- [x] A12 README "AI tools used" section honest and current
 
 ## B. Spikes and decisions (6)
 - [ ] B1 Tirion headless: flags, exit codes, timeout unit verified
 - [ ] B2 Tirion result-json fixtures saved; usage/cost fields known
-- [ ] B3 Tirion permission config allows edits + tests under fail-on-ask
-- [ ] B4 Omega crew minimal example running
-- [ ] B5 Omega durable run kill + resume behaviour recorded
+- [x] B3 Tirion permission config allows edits + tests under fail-on-ask
+- [x] B4 Omega crew minimal example running
+- [x] B5 Omega durable run kill + resume behaviour recorded
 - [ ] B6 Omega budget + custom tool + memory verified
-- [ ] B7 Sonar gate strategy decided (branch or draft-pr)
-- [ ] B8 ADR-001..004 written in docs/23
+- [x] B7 Sonar gate strategy decided (branch or draft-pr)
+- [x] B8 ADR-001..004 written in docs/23
 
 ## C. Foundations (8)
 - [ ] C1 Config schema + loader + env overrides
-- [ ] C2 Secret masking
+- [x] C2 Secret masking
 - [ ] C3 Atomic write, retry, exec wrapper, clock, hash utils
 - [ ] C4 Run log: hash-chained JSONL append
 - [ ] C5 Run log: pretty mirror
@@ -164,3 +164,4 @@ Milestones: 25% = foundations + integrations · 50% = first real green PR · 70%
 | Date/time PKT | Done | Overall % | Notes |
 |---------------|------|-----------|-------|
 | | | 0% | Kit created |
+| 2026-12-20 17:50 | Node 22.24, Tirion 0.5.0.983, Omega CLI 1.8.3; Omega starred; public repo + scaffold (TS 6.0, vitest 5, eslint 10, mask module); VibeGuard chosen as target (97 tests green, Sonar workflow PR #2); spikes: ADR-001..004 | 8.6% | Blocked on: Sonar org (OSS plan) + SONAR_TOKEN secrets, model keys for live Tirion/budget spikes, hackathon registration |

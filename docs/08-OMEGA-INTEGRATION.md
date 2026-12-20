@@ -7,35 +7,38 @@ WARNING: never install `@omega/*` packages from npm.
 
 Use the Omega docs MCP server in Claude Code (see CLAUDE.md). Do not guess APIs: VERIFY each one below.
 
-## Known API surface (from the README, VERIFY exact signatures)
+## Verified API surface (spike 2026-12-20, omega-core 1.8.3, see ADR-002)
 ```ts
 import {
   agent, createOmega, createProviderFromModel, defineCrew,
   DurableRunController, DurableRunWorker, FileDurableRunStore,
-  FileMemoryStore, runAgent,
+  FileMemoryStore, InMemoryMemoryStore, runAgent, tool,
 } from "@future-agi/omega-core";
 
 // agent
 const planner = agent({ id: "planner", name: "Planner", instructions: PLANNER_PROMPT, model: plannerModel });
 
 // app
-const app = createOmega({ providers: [...], agents: [planner, reporter, skeptic] }); // VERIFY shape
+const app = createOmega({ providers: [createProviderFromModel(model)], agents: [planner, reporter, skeptic],
+                         memory, spendBudget: { maxRunUsd, priceTable } });
 
 // crew: tasks have id, agent, description with {placeholders}, expectedOutput, optional context: [taskIds]
-const crew = defineCrew({ /* agents + tasks */ });                                     // VERIFY shape
-const result = await crew.kickoff({ /* inputs */ });
+const crew = defineCrew({ app, tasks: [{ id: "plan", agent: "planner", description: "Plan {repo}", expectedOutput: "JSON plan",
+                                          outputSchema, guardrail }] });
+const result = await crew.kickoff({ repo }); // { output, tasks }
 
 // durable runs
 const store = new FileDurableRunStore(/* path under .gatekeeper/omega */);
-const controller = new DurableRunController(app.runtime, store);                         // VERIFY
-await controller.submit({ goal: "night-run:" + nightId /* + metadata */ });              // VERIFY
-const worker = new DurableRunWorker({ workerId: "gk-" + hostname, /* controller/store */ });
-await worker.run();
+const controller = new DurableRunController({ runtime: app.runtime, store });
+await controller.submit(nightAgentSpec, { input: "night-run:" + nightId });
+const worker = new DurableRunWorker({ controller, workerId: "gk-" + hostname, recoverStaleAfterMs });
+await worker.run(); // a SIGKILLed claim is requeued and finished by a worker with recoverStaleAfterMs
 
 // memory
-const memory = new FileMemoryStore(/* path */);
-await memory.put({ scope, ownerId, content, tags, importance });
-const out = await runAgent(/* agent, input, { memory, run: { userId } } */);             // out.memoriesRecalled
+// FileMemoryStore needs symlinks (EPERM on Windows without Developer Mode): use InMemoryMemoryStore + exportSnapshot/restoreSnapshot there
+const memory = new InMemoryMemoryStore();
+await memory.put({ scope: "global", content, tags: ["rule:S1854"], importance: 0.7 });
+const out = await app.run(input, { userId }); // agent has memory: { enabled: true, scopes: ["global"], topK: 3 }; out.memoriesRecalled
 ```
 Models use `vendor:model` strings, 33 providers (OpenRouter, Anthropic, OpenAI, Ollama, ...).
 
@@ -66,10 +69,10 @@ story becomes literal: Omega agents call Tirion and SonarQube. Keep the decision
 (tools return structured data; code decides green/red), and let the agent only narrate.
 
 ## Phase 0 spike checklist
-- [ ] `npm i -g @future-agi/omega` ; `omega --version` ; `omega chat --backend echo "hello"`
-- [ ] Minimal crew with 2 tasks + context passing, cheap model, prints output
-- [ ] Durable run submitted, process killed, worker resumes it (record exact behaviour in docs/23)
-- [ ] Budget API: set a USD cap, observe it blocking
-- [ ] Custom tool on an agent calling a local function
-- [ ] Memory put/recall round trip
+- [x] `npm i -g @future-agi/omega` ; `omega --version` (1.8.3) ; `omega chat --backend echo "hello"`
+- [x] Minimal crew with 2 tasks + context passing (echo model)
+- [x] Durable run submitted, process killed, worker resumes it (ADR-002)
+- [ ] Budget API: set a USD cap, observe it blocking (needs a priced model; echo is not budgeted)
+- [x] Custom tool attached to an agent (model-driven call needs a real model)
+- [x] Memory put/recall round trip (InMemoryMemoryStore; FileMemoryStore fails on Windows)
 - [ ] Note any gaps; our own step journal (docs/05) covers step-level resume either way

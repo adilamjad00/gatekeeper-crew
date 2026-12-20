@@ -20,6 +20,10 @@ guidelines + post-task analysis + package vuln/license checks, `/cost saving`, `
 41 cost-saving strategies (`/config cost-savings`), local secret masking.
 
 ## Phase 0 spike (VERIFY, write results to docs/23)
+Results 2026-12-20: see ADR-001. Verified: `--timeout` is seconds, no `--model` flag (use
+`--build-provider-profile` + `--build-base-model`), `-C <dir>` sets the workspace, network commands (git push,
+npm install) are refused under fail-on-ask, result-json shape (fixture `test/fixtures/tirion-result-noprovider.json`).
+Open items below that still need a model key: 5 (success sample, cost fields), 6 (timeout exit), 7, 8.
 1. Binary name and install on Linux (`tirion --version`). Docker image feasible?
 2. Exact `--timeout` unit (seconds? duration string?).
 3. Model selection flag/config for headless runs (per invocation or config profile?).
@@ -51,7 +55,8 @@ export interface TirionClient { run(input: TirionRunInput): Promise<TirionRunRes
 // src/integrations/tirion/cli.ts (sketch)
 import { execFile } from "node:child_process";
 const args = ["--prompt", input.prompt, "--prompt-permission-mode", "fail-on-ask",
-              "--format", "result-json", "--timeout", String(input.timeoutSec)];
+              "--format", "result-json", "--timeout", String(input.timeoutSec), "-C", input.cwd,
+              "--build-provider-profile", model.providerProfile, "--build-base-model", model.baseModel];
 // spawn with cwd, env; collect stdout (max 5 MB), stderr tail 4 KB; kill on our own timeout + 30s grace.
 ```
 - Parse stdout with a tolerant parser: last JSON object in stdout wins. Unknown shape -> keep raw, summary = "".
