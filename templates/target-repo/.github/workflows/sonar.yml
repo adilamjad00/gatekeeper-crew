@@ -1,0 +1,28 @@
+# Copy into the TARGET repo (the repo the crew maintains) as .github/workflows/sonar.yml
+# Runs SonarQube Cloud analysis on main, on gatekeeper/* branches, and on PRs,
+# so the Verifier agent can read the gate status for every fix.
+name: SonarQube
+
+on:
+  push:
+    branches: [main, "gatekeeper/**"]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --coverage
+        continue-on-error: false
+      - uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

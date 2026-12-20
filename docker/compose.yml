@@ -1,0 +1,18 @@
+services:
+  gatekeeper:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file: ../.env
+    restart: unless-stopped        # pull-the-plug / chaos kills are restarted automatically
+    volumes:
+      - ../gatekeeper.config.yaml:/app/gatekeeper.config.yaml:ro
+      - ../.gatekeeper:/app/.gatekeeper
+      - ../runs:/app/runs
+      - ../reports:/app/reports
+    healthcheck:
+      # healthy if the last heartbeat is younger than 10 minutes (implement `gatekeeper health`)
+      test: ["CMD", "node", "dist/cli.js", "health"]
+      interval: 2m
+      timeout: 20s
+      retries: 3

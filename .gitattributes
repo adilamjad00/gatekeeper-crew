@@ -1,0 +1,4 @@
+# LF everywhere so scripts run in Linux containers and hashes match across OSes.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

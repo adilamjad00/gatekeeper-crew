@@ -1,0 +1,68 @@
+# Gatekeeper Crew config. Copy to gatekeeper.config.yaml (gitignored).
+# Validated by zod at startup (src/config/schema.ts). See docs/13-CONFIG-AND-ENV.md.
+
+target:
+  owner: CHANGE_ME              # CHANGE: GitHub owner of the TARGET repo (a real repo you own)
+  repo: vibeguard               # CHANGE
+  baseBranch: main
+  installCmd: ["npm", "ci"]
+  testCmd: ["npm", "test"]      # local check before pushing
+  lintCmd: ["npm", "run", "lint"]
+  typecheckCmd: ["npm", "run", "typecheck"]
+
+sonar:
+  projectKey: CHANGE_ME_target
+  organization: CHANGE_ME
+  gateStrategy: branch          # branch | draft-pr   (decided in Phase 0 spike, see docs/07)
+  analysisTimeoutSec: 900
+  pollIntervalSec: 20
+
+night:
+  timezone: Asia/Karachi
+  windowStart: "22:00"
+  windowEnd: "06:30"
+  minRunHours: 6.5              # stay alive and busy at least this long (rule: 6h unattended)
+  heartbeatSec: 300
+  parallelWorktrees: 2
+  rescanEveryCycles: 1
+
+budget:
+  nightUsd: 5.00                # hard cap for the whole night
+  perTaskUsd: 0.60              # hard cap per fix attempt (all retries included)
+  degradeAtPercent: 70          # switch to cheaper models after 70% spent
+
+limits:
+  maxPrsPerNight: 12
+  maxFilesPerFix: 4
+  maxLinesChangedPerFix: 120
+  maxRetriesPerTask: 1          # one informed retry using SonarQube failure details
+  forbiddenPaths:
+    - ".github/**"
+    - "**/*.lock"
+    - "package-lock.json"
+    - "**/migrations/**"
+    - "**/.env*"
+  allowDependencyChanges: false
+
+selection:
+  types: [CODE_SMELL, BUG]      # VULNERABILITY + hotspots optional, see docs/04
+  severities: [BLOCKER, CRITICAL, MAJOR, MINOR]
+  includeHotspots: true
+  ruleDenylist: []              # rules the crew must never touch
+  ruleAllowlist: []             # empty = all
+
+models:
+  planner: "openrouter:CHANGE_ME_cheap_model"
+  reporter: "openrouter:CHANGE_ME_cheap_model"
+  skeptic: "openrouter:CHANGE_ME_mid_model"
+  tirionFixer: "CHANGE_ME_strong_coder"     # passed to Tirion; VERIFY flag name in Phase 0
+  tirionFixerCheap: "CHANGE_ME_cheap_coder" # used after degradeAtPercent
+
+report:
+  githubIssue: true
+  commitToRepo: true            # reports/YYYY-MM-DD.md + .html in the gatekeeper repo
+  title: "Night Shift report"
+
+chaos:
+  enabled: false                # env GATEKEEPER_CHAOS overrides
+  rate: 0.05
