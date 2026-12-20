@@ -13,7 +13,7 @@ target:
 sonar:
   projectKey: CHANGE_ME_target
   organization: CHANGE_ME
-  gateStrategy: branch          # branch | draft-pr   (decided in Phase 0 spike, see docs/07)
+  gateStrategy: draft-pr        # branch | draft-pr   (ADR-003: branch needs the OSS plan; draft-pr works on Free too)
   analysisTimeoutSec: 900
   pollIntervalSec: 20
 
@@ -55,8 +55,9 @@ models:
   planner: "openrouter:CHANGE_ME_cheap_model"
   reporter: "openrouter:CHANGE_ME_cheap_model"
   skeptic: "openrouter:CHANGE_ME_mid_model"
-  tirionFixer: "CHANGE_ME_strong_coder"     # passed to Tirion; VERIFY flag name in Phase 0
-  tirionFixerCheap: "CHANGE_ME_cheap_coder" # used after degradeAtPercent
+  # Tirion has no --model flag (ADR-001): runs pass --build-provider-profile + --build-base-model.
+  tirionFixer: { providerProfile: CHANGE_ME, baseModel: CHANGE_ME_strong_coder }
+  tirionFixerCheap: { providerProfile: CHANGE_ME, baseModel: CHANGE_ME_cheap_coder }  # after degradeAtPercent
 
 report:
   githubIssue: true

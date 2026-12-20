@@ -34,7 +34,8 @@ SonarQube Cloud must analyze the fix BEFORE we call it green.
 2. Poll `ce/activity` until the analysis for that branch + commit is SUCCESS (timeout 15 min).
 3. Read `qualitygates/project_status?branch=...` and `issues/search?branch=...&resolved=false`.
 4. Green -> open PR. Red -> retry or rollback.
-VERIFY: branch analysis availability for public projects on the free plan. If non-main branches are not analyzed, use B.
+Docs (2026-12-20, ADR-003): the Free plan analyses ONLY the main branch; the OSS plan (public + OSI licence) analyses all
+branches. Create the org on the OSS plan. Default to B until a live `gatekeeper/**` branch analysis is confirmed.
 
 ### Strategy B: `draft-pr`
 1. Push branch, open a DRAFT PR (title prefix `[gatekeeper:verifying]`).
