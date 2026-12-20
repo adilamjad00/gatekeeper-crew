@@ -48,7 +48,8 @@ Decision (verified on this machine unless marked "docs"):
 - A provider that refuses the connection before any step exits 1 with `exit_classification: failure`, not 75.
 - Tirion honours `ANTHROPIC_BASE_URL` from the environment. The dev box's PowerShell profile points it at a local router
   (`localhost:20128`), so the Fixer adapter must pass an explicit environment (base URL unset or the real API) and never
-  inherit the shell's.
+  inherit the shell's. Tirion appends `/messages` to it: `https://api.anthropic.com` gives a bodiless 404, the value must
+  be `https://api.anthropic.com/v1` (verified: that reached the API and returned `authentication_error`).
 - Exit codes (docs; 1 verified): 0 completed, 1 failed/stopped short/permission refusal, 2 bad flags, 3 unknown session,
   75 provider connection lost (safe to rerun), 130/143 signal or timeout. `exit_classification` values: success, incomplete,
   failure, permission_fail, structured_output_invalid, budget_cap, connection_lost, cancelled.
